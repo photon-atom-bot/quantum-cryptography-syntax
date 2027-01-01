@@ -20,3 +20,11 @@ Use this skill in `photon-atom-bot/quantum-cryptography-syntax`, an individual c
 A successful syntax check establishes neither execution correctness nor cryptographic security, quantum outcomes, Azure Quantum compatibility, QPU readiness, or hardware behavior. Do not execute Q# operations or describe the check as runtime/hardware validation. This repository is a syntax-check consumer, not evidence that the broader modules have passed Actions.
 
 For a request to benchmark or assess performance, first clarify scope; avoid expensive, long-running, or hardware-affecting workloads unless the user explicitly asks for them. Report syntax/static evidence separately from any performance evidence.
+
+## Zenith Training and Brainwave Inference Context
+
+- Perform model training locally in the configured Zenith environment. Project Brainwave is an FPGA target for inference with an already-trained model; it is not a training accelerator.
+- Keep training, model conversion/compatibility, and inference/deployment as separate stages. Treat Brainwave as a possible inference destination only after training has produced an identified artifact.
+- Do not assume a Zenith runner, hardware details, commands, data or artifact paths, resource limits, Brainwave model format, compiler/runtime, endpoint, service, or credentials. Follow only configuration documented in the project or explicitly supplied by the user; identify missing requirements instead of guessing.
+- Do not start or resume training, consume compute, incur costs, deploy, or invoke inference unless explicitly requested and the relevant authorized configuration is available. Do not claim target compatibility or successful execution without validation evidence.
+- Protect datasets, checkpoints, model artifacts, and credentials; keep them in authorized locations, preserve existing outputs, and respect applicable data/model licenses and approvals.
